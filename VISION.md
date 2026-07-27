@@ -9,9 +9,9 @@ that high-stakes, calculated-risk decisions can be made with maximum evidence
 and model support.
 
 This is intentionally a vision most people would call impossible for a single
-builder. It is built in waves over an open horizon. Scope is not reduced to
-make the vision comfortable; delivery is sequenced so the operating system
-remains coherent as engines are added.
+builder. It is delivered through **milestones** over an open horizon. Scope is
+not reduced to make the vision comfortable; delivery is sequenced so the
+operating system remains coherent as engines are added.
 
 ---
 
@@ -151,8 +151,8 @@ fetch/summarize/wire, audit log, local-first security, terminal UI over time.
    own conclusions.
 8. **Extend by plugin** — sensors, engines, and execution adapters register
    against stable contracts.
-9. **Build for an open horizon** — waves add power; the vision is not rewritten
-   downward to match the current wave.
+9. **Build for an open horizon** — milestones add power; the vision is not rewritten
+   downward to match the current milestone.
 10. **Own the domain** — generic infrastructure may be borrowed; world model,
     engines, and decision protocol are product.
 
@@ -176,21 +176,26 @@ from operating-system contracts and grows outward.
 
 ---
 
-## Delivery model: waves
+## Delivery model: milestones
 
-Work is organized in **waves**, not deadlines.
+Work is organized in **milestones**, not deadlines and not calendar sprints.
 
-- Each wave has a clear capability outcome (e.g. “engine registry runs one real
-  engine on stored evidence”).
-- Waves do not expire the vision; they fill it.
+A milestone is a **capability gate**: something concrete becomes true about the
+system (for example: engine registry runs one real engine on stored evidence).
+Each milestone has explicit **exit criteria**. Work is not “done” because time
+passed; it is done when the criteria hold under test or demonstration.
+
+- Milestones do not expire the vision; they fill it.
 - Implementation plans may be split by subsystem (sensors, bus, scenarios,
   engines, UI, decision protocol) and advanced on parallel tracks when contracts
   hold.
-- No wave is required to “finish the product.” The product is the accumulating
-  OS.
+- No milestone is required to “finish the product.” The product is the
+  accumulating OS.
+- Between milestones, iteration is expected: build, test, learn, simplify —
+  challenge requirements, delete needless parts, then accelerate.
 
-Wave definitions live in `docs/roadmap-waves.md` and change as learning demands.
-This vision does not.
+Milestone definitions live in `docs/roadmap-milestones.md` and change as learning
+demands. This vision does not.
 
 ---
 
@@ -219,4 +224,4 @@ If no, it does not belong in red-terminal.
 ---
 
 *This document is the product constitution. Architecture and contracts implement
-it. Waves fill it. They do not replace it.*
+it. Milestones fill it. They do not replace it.*
