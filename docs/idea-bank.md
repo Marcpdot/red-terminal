@@ -29,6 +29,48 @@ Newest entries at the top of ## Entries.
 
 ## Entries
 
+### 2026-08-29 — Tensors and einsum as native knowledge relations
+**Status:** raw
+**Pillars:** world-model, learn, platform, engines
+
+Knowledge layer (Workflows repo / world-model) needs first-class relations and
+structure, not only markdown folders or a generic entity graph. Open-source graph
+stores and embedding KGs do not give a first-principles algebra for composing
+multi-way facts.
+
+A tensor is a multi-linear map over typed axes. That *is* a relation: each axis
+is a domain (entity type, time, source, relation name, magnitude), each non-zero
+cell is a fact or weight. Einsum is the composition language: shared indices are
+joins, omitted indices are reductions, remaining indices are the query shape.
+Sparse tensors + einsum therefore look like a knowledge representation that
+already has structure, contraction, and query baked into the object — not bolted
+on afterwards.
+
+**Sketch**
+
+- Treat knowledge as named sparse tensors with explicit axis vocabularies
+  (issuer, instrument, jurisdiction, time bucket, evidence source, …).
+- Facts and n-ary relations live as cells, not only binary edges.
+- Queries, scenario slices, and engine inputs are einsum programs over those
+  tensors (contract along shared entities, reduce over time or source, keep
+  the axes the operator cares about).
+- Keep provenance as an axis or as a parallel tensor, not as a sidecar comment.
+- Markdown / folders remain human capture; tensors are the executable structure.
+- Possible later link: engines consume contracted views instead of ad-hoc graphs.
+
+**Open questions:**
+
+- Storage vs compute: is the tensor the source of truth, or a compiled view of
+  markdown/graph facts?
+- Sparsity and vocabulary growth at real knowledge scale; discrete IDs vs dense
+  embeddings.
+- How time and point-in-time constraints map onto axes without silent look-ahead.
+- Whether einsum is the operator-facing language or only an internal kernel.
+- Tension with existing folder/markdown capture in Workflows — migration or dual
+  representation?
+- Which first vertical proof (one relation family + one query) would falsify the
+  idea quickly.
+
 ### 2026-07-27 — Paper-portfolio tracker against system scenarios
 **Status:** raw
 **Pillars:** learn, decide, scenario, execute (adapter)
