@@ -29,6 +29,38 @@ Newest entries at the top of ## Entries.
 
 ## Entries
 
+### 2026-08-29 — Game-engine workspace as realtime 3D frontend
+**Status:** raw
+**Pillars:** platform, sense, world-model, scenario
+
+The operator workspace still needs a surface that can show a living world picture
+in real time — not only 2D panels. Spatial layout, sensor coupling, and high-density
+state visualization are hard to do well in a conventional desktop UI, while the
+backend already (or will) expose live evidence and world-model state.
+
+Use a game engine as a **pure frontend**: Godot, Unreal Engine, or Unity renders
+advanced realtime 3D, spatial computing, and sensor-linked views. red-terminal
+stays the backend (evidence bus, world model, scenarios, engines, decision
+protocol). The engine consumes live streams; it does not own domain logic.
+Candidate visual language: particle systems (VFX) for flow/shock/uncertainty,
+smart shaders for provenance/confidence/regime, procedural animation for scenario
+and entity state changes.
+
+**Open questions:**
+
+- Which engine actually fits a local-first, contract-driven OS (license, embedding,
+  headless/export, IPC to a non-game backend)?
+- What is the thinnest vertical proof: one live stream → one 3D projection, vs.
+  a full spatial workstation?
+- How does spatial UI stay a *projection* of the world model rather than a second
+  source of truth?
+- Sensor coupling: which sensors are first-class (market tape, news, geo, local
+  hardware) and what latency budget is real?
+- Risk that VFX/shaders become ornamental density that fails the VISION north-star
+  test (sense/structure/scenario/decide/learn).
+- Operator workflow: keyboard/decision artifacts vs. spatial interaction; can both
+  exist without splitting the terminal?
+
 ### 2026-07-27 — Paper-portfolio tracker against system scenarios
 **Status:** raw
 **Pillars:** learn, decide, scenario, execute (adapter)
